@@ -1,0 +1,9 @@
+.git/
+__pycache__/
+# data/
+# weights/
+results/
+past/
+runs/
+.DS_Store
+chronognosis.egg-info/
