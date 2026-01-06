@@ -60,13 +60,10 @@ The algorithm provides:
 
 
 ## Dependencies
-
-- Python 3.9+
-- pandas
-- catboost
-- shap
-- scikit-learn
-- imbalanced-learn
+- Python 3.9.15
+- pandas 1.5.3
+- catboost 1.1.1
+- shap 0.46.0
 
 ## Disclaimer
 **For Research Use Only**: This diagnostic algorithm is intended for research purposes and is not approved for clinical or diagnostic use. Results should not be used as the sole basis for medical decisions. Always consult qualified healthcare professionals for clinical interpretation.
