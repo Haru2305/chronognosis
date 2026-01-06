@@ -1,9 +1,13 @@
 .git/
 __pycache__/
+*.pyc
 # data/
 # weights/
 results/
 past/
 runs/
 .DS_Store
+.claude/
 chronognosis.egg-info/
+ChronognosisApp/ChronognosisApp.xcodeproj/
+CLAUDE.md

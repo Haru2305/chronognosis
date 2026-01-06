@@ -1,4 +1,6 @@
-# Chronognosis: Chronological Diagnostic Algorithm for Parkinsonism
+# Chronological Diagnostic Algorithm for Parkinsonism
+
+![Alt Text](data/graphical_abstract.jpg)
 
 A machine learning-based diagnostic tool for predicting neuropathology in patients with parkinsonism using chronological clinical presentations.
 
