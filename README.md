@@ -39,6 +39,68 @@ yr_th = 3  # Years threshold for prediction
 chronognosis.main(root, input_path, yr_th)
 ```
 
+## Local Bridge Server
+
+This workspace also includes a local HTTP bridge at `bridge_server.py` for TriagePad integration.
+
+### Bridge v2 changes
+
+- Maps incoming human-readable feature names back to Chronognosis raw feature names
+- Preserves the original feature order from `rename_dict`
+- Returns an explicit version string such as `chronognosis-3yr-local-bridge-v2`
+- Returns the full probability distribution in `rawOutput`
+
+This fixes a critical ordering issue where values could be assigned to the wrong feature columns if human-readable names were sorted before model inference.
+
+### Bridge API
+
+Start the server:
+
+```bash
+python bridge_server.py
+```
+
+Request:
+
+- `POST /predict`
+- JSON body:
+
+```json
+{
+  "rows": [
+    {"index": "Age at onset (yr)", "onset": "82"},
+    {"index": "Sex (male=1, female=0)", "onset": "0"},
+    {"index": "Bradykinesia", "onset": "3"}
+  ],
+  "yearThreshold": 3
+}
+```
+
+Response:
+
+```json
+{
+  "predictedLabel": "PSP",
+  "confidence": 0.6375,
+  "modelVersion": "chronognosis-3yr-local-bridge-v2",
+  "rawOutput": "{\"PSP\": 0.6375, \"PSP-AD\": 0.3481, ... }"
+}
+```
+
+### Input semantics used by the bridge
+
+- Missing or unevaluated features are filled with `50`
+- Absent symptoms should be sent as `100`
+- Present symptoms should be sent as years from disease onset
+- `yearThreshold` selects `weights/catboost_model_{year}_yr.cbm`
+
+### Verification in this workspace
+
+With `bridge-v2`, the bundled public sample cases reproduce the expected 3-year top label:
+
+- `data/PSP.xlsx -> PSP`
+- `data/LBD_AD.xlsx -> LBD-AD`
+
 ### Input Data Format
 Patient data should be in Excel format with:
 - **index** column: Clinical parameter names
